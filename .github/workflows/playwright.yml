@@ -45,7 +45,8 @@
 name: First actions
 on: push
 jobs:
-  JOB 1- Environment Setup:
+  first-job:
+  # JOB 1- Environment Setup:
     runs-on: ubuntu-latest
 
     steps:
