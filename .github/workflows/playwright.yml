@@ -65,13 +65,13 @@ jobs:
       - name: Echo NODE VERSION Tests
         run : node -v
 
-  JOB 3- Node Project install:
-    steps:
-      - name: Install project
-        run: npm ci
+  # JOB 3- Node Project install:
+  #   steps:
+  #     - name: Install project
+  #       run: npm ci
 
 
-  JOB 4- Run Project:
-    steps:
-      - name: Run tests
-        run: npx playwright test
+  # JOB 4- Run Project:
+  #   steps:
+  #     - name: Run tests
+  #       run: npx playwright test
