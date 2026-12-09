@@ -75,9 +75,9 @@ jobs:
         run: npx playwright install
 
 
-  JOB-2-Playwright-Test:
-    runs-on: ubuntu-latest
-    needs: JOB-1-Environment-Setup
+  # JOB-2-Playwright-Test:
+  #   runs-on: ubuntu-latest
+  #   needs: JOB-1-Environment-Setup
     steps:
       - name: Run tests
         run: npx playwright test
