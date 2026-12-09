@@ -45,7 +45,9 @@
 #########################################################################################
 
 name: First actions
-on: [workflow_dispatch]
+on: [push, workflow_dispatch]
+  branches:
+    - main
 # on: push
 jobs:
   # first-job:
