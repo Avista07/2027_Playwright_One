@@ -42,19 +42,18 @@
 #       - name: Print Goodbye
 #         run: echo "Goopdbye guys"
 
+#########################################################################################
+
 name: First actions
 on: push
 jobs:
-  first-job:
-  # JOB 1- Environment Setup:
+  # first-job:
+  JOB-1-Environment-Setup:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checking out code
         uses: actions/checkout@v7
-
-
-
 
   # JOB 2- Node Setup:
     # steps:
