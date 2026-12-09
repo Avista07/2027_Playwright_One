@@ -10,7 +10,7 @@ test.beforeEach(async ({page})=>{
 })
 
 test('has title', async ({ page }) => {
-  await expect(page).toHaveTitle(/ui-playgroundssss/)
+  await expect(page).toHaveTitle(/ui-playground/)
 
 });
 
