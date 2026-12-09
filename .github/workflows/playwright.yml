@@ -45,11 +45,12 @@
 name: First actions
 on: push
 jobs:
-  - name: Environment preparing
+  first-job:
     runs-on: ubuntu-latest
 
-  - name: Checking out code
-    uses: actions/checkout@v7
+    steps:
+      - name: Checking out code
+        uses: actions/checkout@v7
 
   # - name: Install node
   #   uses: actions setup-node@v7
@@ -57,5 +58,5 @@ jobs:
   #     node-version: '26'
 
 
-  - name: Echo NODE VERSION Tests
-    run : node -v
+      - name: Echo NODE VERSION Tests
+        run : node -v
