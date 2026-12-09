@@ -52,10 +52,10 @@ jobs:
       - name: Checking out code
         uses: actions/checkout@v7
 
-  # - name: Install node
-  #   uses: actions setup-node@v7
-  #   with:
-  #     node-version: '26'
+      - name: Install node
+        uses: actions setup-node@v7
+        with:
+          node-version: '26'
 
 
       - name: Echo NODE VERSION Tests
