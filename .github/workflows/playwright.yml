@@ -45,7 +45,8 @@
 #########################################################################################
 
 name: First actions
-on: push
+on: [workflow_dispatch]
+# on: push
 jobs:
   # first-job:
   JOB-1-Environment-Setup:
