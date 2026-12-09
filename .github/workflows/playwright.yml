@@ -78,3 +78,6 @@ jobs:
     # steps:
       - name: Run tests
         run: npx playwright test
+
+      - name: Echo Github Context Object with expressions
+        run: echo "${{ toJSON(github)}}"
