@@ -71,6 +71,9 @@ jobs:
       - name: Install project
         run: npm ci
 
+      - name: Install Playwright project
+        run: npx playwright install
+
 
   # JOB 4- Run Project:
     # steps:
