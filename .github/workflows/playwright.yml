@@ -72,10 +72,10 @@ jobs:
     # steps:
       - name: Install project
         run : node -v
-      #   run: npm ci
+        run: npm ci
 
-      # - name: Install Playwright project
-      #   run: npx playwright install
+      - name: Install Playwright project
+        run: npx playwright install
 
 
   # JOB-2-Playwright-Test:
