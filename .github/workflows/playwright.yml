@@ -92,8 +92,8 @@ jobs:
 
   # JOB 3- Node Project install:
     # steps:
-      # - name: Install project
-      #   run: npm ci
+      - name: Install project
+        run: npm ci
 
       # - name: Install Playwright project
       #   run: npx playwright install
