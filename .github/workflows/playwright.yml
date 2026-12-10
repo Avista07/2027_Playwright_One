@@ -46,27 +46,26 @@
 
 name: First actions
 on: [workflow_dispatch]
-  inputs:
-    module:
-      description: 'Provide your module'
-      required: true
-      type: choice
-      default: '--select--'
-      options:
-        - '--select--'
-        - login-module-ui
-        - forms-module-ui
+  # inputs:
+  #   module:
+  #     description: 'Provide your module'
+  #     required: true
+  #     type: choice
+  #     default: '--select--'
+  #     options:
+  #       - '--select--'
+  #       - login-module-ui
+  #       - forms-module-ui
 
-    environment:
-      description: 'Select your environment'
-      required: true
-      type: choice
-      default: '--select--'
-      options:
-        - '--select--'
-        - test
-        - qa
-# on: push
+  #   environment:
+  #     description: 'Select your environment'
+  #     required: true
+  #     type: choice
+  #     default: '--select--'
+  #     options:
+  #       - '--select--'
+  #       - test
+  #       - qa
 jobs:
   # first-job:
   JOB-1-Environment-Setup:
