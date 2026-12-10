@@ -92,13 +92,13 @@ jobs:
 
   # JOB 3- Node Project install:
     # steps:
-      # - name: Install project
-      #   run: npm ci
+      - name: Install project based on package-lock.json
+        run: npm ci
 
-      - name: Install Playwright project
-        run: |
-          npm install
-          npx playwright install
+      # - name: Install Playwright project
+      #   run: |
+      #     npm install
+
 
 
   # JOB-2-Playwright-Test:
