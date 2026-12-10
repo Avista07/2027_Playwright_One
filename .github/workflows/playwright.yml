@@ -71,7 +71,7 @@ jobs:
   # JOB 3- Node Project install:
     # steps:
       - name: Install project
-        run : node -v
+        # run : node -v
         run: npm ci
 
       - name: Install Playwright project
