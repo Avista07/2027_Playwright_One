@@ -51,8 +51,8 @@ jobs:
   # first-job:
   JOB-1-Environment-Setup:
     runs-on: ubuntu-latest
-    container:
-      image: node
+    # container:
+    #   image: node
 
     steps:
       - name: Checking out code
@@ -60,18 +60,17 @@ jobs:
 
   # JOB 2- Node Setup:
     # steps:
-      # - name: Install node
-      #   uses: actions/setup-node@v7
-      #   with:
-      #     node-version: '26'
+      - name: Install node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
 
-      # - name: Echo NODE VERSION Tests
-      #   run : node -v
+      - name: Echo NODE VERSION Tests
+        run : node -v
 
   # JOB 3- Node Project install:
     # steps:
       - name: Install project
-        # run : node -v
         run: npm ci
 
       - name: Install Playwright project
