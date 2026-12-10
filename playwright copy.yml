@@ -1,0 +1,116 @@
+# name: Playwright Tests
+# on:
+#   # push:
+#   #   branches: [ main, master ]
+#   # pull_request:
+#   #   branches: [ main, master ]
+
+#   push:
+#     branches: [ workflow-dispatch ]
+# jobs:
+#   test:
+#     timeout-minutes: 60
+#     runs-on: ubuntu-latest
+#     steps:
+#     - uses: actions/checkout@v4
+#     - uses: actions/setup-node@v4
+#       with:
+#         node-version: lts/*
+#     - name: Install dependencies
+#       run: npm ci
+#     - name: Install Playwright Browsers
+#       run: npx playwright install --with-deps
+#     - name: Run Playwright tests
+#       run: ENVIRONMENT=qa npx playwright test --project=forms-module-ui
+#     - uses: actions/upload-artifact@v4
+#       if: ${{ !cancelled() }}
+#       with:
+#         name: playwright-report
+#         path: playwright-report/
+#         retention-days: 30
+
+########################################################################################
+
+# name: First workflow
+# on: workflow_dispatch
+# jobs:
+#   first-job:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Print Hello
+#         run: echo "Hello World"
+#       - name: Print Goodbye
+#         run: echo "Goopdbye guys"
+
+#########################################################################################
+name: First actions
+# on: [workflow_dispatch]
+on:
+  workflow_dispatch:
+    inputs:
+      module:
+        description: 'Provide your module'
+        required: true
+        type: choice
+        default: '--select--'
+        options:
+          - '--select--'
+          - login-module-ui
+          - forms-module-ui
+
+      environment:
+        description: 'Select your environment'
+        required: true
+        type: choice
+        default: '--select--'
+        options:
+          - '--select--'
+          - test
+          - qa
+jobs:
+  # first-job:
+  JOB-1-Environment-Setup:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+
+    steps:
+      - name: Checking out code
+        uses: actions/checkout@v7
+
+      - name: Echo NODE VERSION Tests
+        run : node -v
+
+  # JOB 2- Node Setup:
+    # steps:
+      # - name: Install node
+      #   uses: actions/setup-node@v7
+      #   with:
+      #     node-version: '26'
+
+      - name: Echo NODE VERSION Tests
+        run : node -v
+
+  # JOB 3- Node Project install:
+    # steps:
+      - name: Install project based on package-lock.json
+        run: npm ci
+
+      # - name: Install Playwright project
+      #   run: |
+      #     npm install
+
+
+
+  # JOB-2-Playwright-Test:
+  #   runs-on: ubuntu-latest
+  #   needs: JOB-1-Environment-Setup
+    # steps:
+      - name: Run tests
+        run: npx playwright test
+
+      # - name: Echo Github Context Object with expressions
+      #   run: echo "${{ toJSON(github)}}"
+
+      # - name: Run Selected module
+      #   run: npx playwright test
